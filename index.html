@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mgoza Tutorial Service - Neo Future</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Inter:wght@400;500&display=swap');
+        
+        :root {
+            --neon: #00f5ff;
+            --purple: #9d4edd;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #0a0a1f;
+            color: #e0e0ff;
+            overflow-x: hidden;
+        }
+        
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            background: rgba(10,10,31,0.85);
+            border-bottom: 1px solid rgba(0,245,255,0.2);
+        }
+        
+        nav {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(90deg, var(--neon), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px var(--neon);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: #e0e0ff;
+            font-weight: 500;
+            position: relative;
+            transition: 0.3s;
+        }
+        
+        .nav-links a:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -4px;
+            left: 0;
+            background: var(--neon);
+            transition: 0.3s;
+        }
+        
+        .nav-links a:hover:after {
+            width: 100%;
+        }
+        
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            background: radial-gradient(circle at center, #1a1a3a 0%, #0a0a1f 70%);
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://picsum.photos/id/1015/1920/1080') center/cover;
+            opacity: 0.15;
+            filter: brightness(0.6);
+        }
+        
+        .hero-content {
+            z-index: 2;
+            max-width: 900px;
+            padding: 2rem;
+        }
+        
+        .hero h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 40px var(--neon);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 3rem;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background: transparent;
+            color: var(--neon);
+            padding: 1rem 3rem;
+            border: 2px solid var(--neon);
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.4s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 0 30px rgba(0,245,255,0.5);
+        }
+        
+        .btn:hover {
+            background: var(--neon);
+            color: #0a0a1f;
+            transform: scale(1.05);
+            box-shadow: 0 0 50px rgba(0,245,255,0.8);
+        }
+        
+        section {
+            padding: 6rem 1rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h2 {
+            font-family: 'Orbitron', sans-serif;
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 4rem;
+            background: linear-gradient(90deg, var(--neon), var(--purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2.5rem;
+        }
+        
+        .service-card {
+            background: rgba(26,26,58,0.6);
+            border: 1px solid rgba(0,245,255,0.3);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.23,1,0.32,1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 40%;
+            height: 200%;
+            background: linear-gradient(transparent, rgba(157,78,221,0.15), transparent);
+            transform: rotate(30deg);
+            transition: 0.6s;
+            opacity: 0;
+        }
+        
+        .service-card:hover {
+            transform: translateY(-20px) scale(1.03);
+            border-color: var(--neon);
+            box-shadow: 0 0 60px rgba(0,245,255,0.4);
+        }
+        
+        .service-card:hover::before {
+            opacity: 1;
+            left: 120%;
+        }
+        
+        .price {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: var(--neon);
+            margin: 1.5rem 0;
+            text-shadow: 0 0 20px var(--neon);
+        }
+        
+        footer {
+            background: #05050f;
+            border-top: 1px solid rgba(0,245,255,0.2);
+            padding: 4rem 1rem;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">MGOZA</div>
+            <ul class="nav-links">
+                <li><a href="#services">SERVICES</a></li>
+                <li><a href="#about">VISION</a></li>
+                <li><a href="#contact">CONNECT</a></li>
+            </ul>
+            <a href="#contact" class="btn">JOIN THE FUTURE</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>EDUCATION REIMAGINED</h1>
+            <p>Next-generation tutoring powered by adaptive AI, immersive learning, and world-class educators.</p>
+            <a href="#services" class="btn">EXPLORE PROGRAMS</a>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2>NEURO-ADAPTIVE PROGRAMS</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>Neural Individual Sessions</h3>
+                <p>AI-personalized 1-on-1 tutoring with real-time concept mapping and progress analytics.</p>
+                <div class="price">R420 / hour</div>
+                <a href="#" class="btn">ACTIVATE SESSION</a>
+            </div>
+            
+            <div class="service-card">
+                <h3>Holodeck Group Learning</h3>
+                <p>Immersive collaborative sessions for up to 8 learners with shared virtual workspaces.</p>
+                <div class="price">R950 / session</div>
+                <a href="#" class="btn">ENTER HOLODECK</a>
+            </div>
+            
+            <div class="service-card">
+                <h3>Quantum Exam Mastery</h3>
+                <p>Accelerated preparation using predictive algorithms and neural reinforcement techniques.</p>
+                <div class="price">R2,800 / 12 hours</div>
+                <a href="#" class="btn">BEGIN PROTOCOL</a>
+            </div>
+            
+            <div class="service-card">
+                <h3>Instant Knowledge Sync</h3>
+                <p>On-demand homework &amp; concept reinforcement with instant AI feedback.</p>
+                <div class="price">R320 / hour</div>
+                <a href="#" class="btn">SYNC NOW</a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact">
+        <p style="font-family:'Orbitron',sans-serif;font-size:2rem;margin-bottom:1rem;">MGOZA TUTORIAL SERVICE • 2042</p>
+        <p>info@mgoza.africa | +27 82 555 0192</p>
+        <p style="margin-top:2rem;opacity:0.6;">© Future Learning Systems. All realities reserved.</p>
+    </footer>
+</body>
+</html>
